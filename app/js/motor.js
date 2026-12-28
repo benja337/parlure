@@ -38,7 +38,7 @@ const Repasos = {
 // Mismas ideas que Nexo IA (merge.js): combinar nunca pierde avance, copia diaria y formato con versión.
 const Guardado = {
   CLAVE: (typeof CURSO !== 'undefined' ? CURSO.id : 'curso') + '1', ok: true, recuperado: '', DIAS: 7,
-  vacio: () => ({ v: 1, sit: {}, son: {}, tar: {}, cards: {}, exa: {}, fin: {}, sims: {}, meta: null, rol: null, reg: 0, dias: {}, pos: null }),
+  vacio: () => ({ v: 1, sit: {}, son: {}, tar: {}, cards: {}, exa: {}, fin: {}, sims: {}, meta: null, rol: null, nom: null, reg: 0, dias: {}, pos: null }),
   valida(n) { return !!n && n.v === 1 && ['sit', 'son', 'tar', 'cards', 'dias'].every(k => n[k] && typeof n[k] === 'object' && !Array.isArray(n[k])) && Object.keys(n.cards).every(k => n.cards[k] && typeof n.cards[k].fr === 'string' && n.cards[k].c && !isNaN(new Date(n.cards[k].c.due))); },
   combinar(a, b) {
     const o = this.vacio(), claves = k => Array.from(new Set(Object.keys(a[k] || {}).concat(Object.keys(b[k] || {}))));
@@ -47,6 +47,7 @@ const Guardado = {
     ['exa', 'fin', 'sims'].forEach(k => claves(k).forEach(i => { const x = (a[k] || {})[i], y = (b[k] || {})[i]; o[k][i] = !x || !y ? x || y : y.t > x.t ? y : x; }));
     o.meta = ((b.meta && b.meta.t) || 0) > ((a.meta && a.meta.t) || 0) ? b.meta : a.meta || null;
     o.rol = ((b.rol && b.rol.t) || 0) > ((a.rol && a.rol.t) || 0) ? b.rol : a.rol || null;
+    o.nom = ((b.nom && b.nom.t) || 0) > ((a.nom && a.nom.t) || 0) ? b.nom : a.nom || null;
     claves('cards').forEach(i => { const x = a.cards[i], y = b.cards[i], t = c => (c.c.last_review ? +new Date(c.c.last_review) : 0); o.cards[i] = !x || !y ? x || y : t(y) > t(x) ? y : x; });
     claves('dias').forEach(i => { const x = a.dias[i] || {}, y = b.dias[i] || {}; o.dias[i] = { seg: Math.max(x.seg || 0, y.seg || 0), hecho: Object.assign({}, x.hecho, y.hecho) }; });
     o.reg = a.reg || b.reg; o.pos = ((b.pos && b.pos.t) || 0) > ((a.pos && a.pos.t) || 0) ? b.pos : a.pos; return o;

@@ -4,7 +4,7 @@
 const CURSO = {
   id: 'parlure', // nombre del guardado: cada curso necesita uno distinto
   puerto: 8790, // cada curso necesita uno distinto
-  nombre: 'Parlure', lema: 'El francés de acá', saludo: 'Salut, Camila!',
+  nombre: 'Parlure', lema: 'El francés de acá', saludo: 'Salut!',
   animo: ['Je me sens chez nous.', 'Lâche pas la patate!', 'Ça va bien aller!', 'Tranquillement, pas vite.', 'On est bien ici.'], exacto: ['Exact!', 'C’est ça!', 'En plein ça!', 'Parfait!'], // la frase que se llena de tinta y las que resuenan al acertar
   lang: 'fr', region: 'fr-CA', // idioma que se aprende y su variante preferida para la voz
   avisoVoz: { otra: 'Estás oyendo una voz de Francia. Toca para poner la de Canadá.', nada: 'Este aparato no tiene voz francesa. Toca para poner la de Canadá.' },

@@ -66,7 +66,7 @@ def pc():
 q = [a for a in args if a != 'subir'] or ['android', 'pc']
 for a in q: {'android': android, 'pc': pc}[a]()
 with open(os.path.join(SAL, 'LEEME.txt'), 'w', encoding='utf-8-sig', newline='\r\n') as f: f.write(f'''PARLURE, versión {V}
-El francés de acá, para Camila.
+El francés de acá.
 
 COMPUTADOR (Windows 10 u 11, de 64 bits)
 1. Abre la carpeta «PC (Windows)».
@@ -78,14 +78,15 @@ TELÉFONO O TABLET ANDROID (7 o más nuevo)
 2. Ábrelo ahí y acepta instalar desde esa fuente.
 
 IPHONE O IPAD
-Todavía no tiene instalador. Necesita que la app esté en una dirección segura de internet (https).
+No usa archivo. En Safari abre https://benja337.github.io/parlure/ , toca Compartir y «Agregar a inicio».
+Después entra siempre desde ese ícono: ahí se guarda el avance.
 
 USARLA EN DOS APARATOS
 En el PC: Más, Mis aparatos. Copia ese código en el teléfono, una sola vez.
 Después se sincroniza sola si los dos están en la misma Wi-Fi y Parlure está abierta en el PC.
 
 ELEGIR EL CARGO
-La primera vez pregunta para qué cargo se prepara. Se cambia en: Más, Tu cargo.
+La primera vez pregunta para qué cargo se prepara. Se cambia en: Más, Tu nombre y cargo.
 
 REVISAR EL FRANCÉS
 En «Revision del frances» hay una página para que alguien de Quebec marque lo que suene mal.

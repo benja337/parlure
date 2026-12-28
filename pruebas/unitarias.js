@@ -11,6 +11,7 @@ ok('sin tilde baja poco', pct('je suis fatiguee', 'Je suis fatiguée.') >= 90 &&
 ok('vacía = 0 y otra cosa = bajo', pct('', 'Bonjour') === 0 && pct('hola como estas', "J'ai mal à la gorge") < 20);
 const V = D.SITS.reduce((a, s) => a.concat(s.l.filter(l => l.q === 's').map(l => [s.id, l])), []);
 ok('cada variante aceptada da 100', V.every(v => (v[1].alt || []).every(a => M.mejor(a, [v[1].fr].concat(v[1].alt)).pct === 100)));
+{ const Guardado = require(J('motor.js')).Guardado, a = Guardado.vacio(), b = Guardado.vacio(); a.nom = { v: 'Ana', t: 1 }; b.nom = { v: 'Eva', t: 2 }; ok('nombre: gana el más nuevo y no se pierde', Guardado.combinar(a, b).nom.v === 'Eva' && Guardado.combinar(b, a).nom.v === 'Eva' && Guardado.combinar(a, Guardado.vacio()).nom.v === 'Ana'); }
 ok('frases de Camila: pista y traducción', V.every(v => v[1].p && v[1].es));
 ok('empieza la otra persona y se turnan', D.SITS.every(s => s.l.every((l, i) => l.q === (i % 2 ? 's' : 'o'))));
 const fr = D.SITS.reduce((a, s) => a.concat(s.l.reduce((b, l) => b.concat([l.fr], l.alt || []), [])), []).concat(D.TACHES.map(t => t.mod), D.SONS.map(s => s.fr));

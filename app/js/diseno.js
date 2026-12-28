@@ -1,4 +1,4 @@
-// Diseño elegido en diseno/elecciones.json: botones que hablan, flecos, comillas, lápiz, papelitos, nudos, eco y nieve.
+// Diseño elegido (diseno/elecciones.json): botones que hablan, flecos, comillas, lápiz, papelitos, nudos, eco y nieve.
 // Todo se dibuja midiendo el botón real, sin escalar: así queda nítido con cualquier texto y en cualquier pantalla.
 'use strict';
 const Dis = (() => {

@@ -96,13 +96,15 @@ const vistas = {
   // Primera vez: una pregunta, un toque. Después queda en «Más».
   rol() {
     const pri = !S.rol, SUB = { aux: 'Examen de la Office (OQLF)', pab: 'Prueba Ev@lang y entrevista de trabajo', inf: 'Examen de la Office (OQLF)', nose: 'Practicas de todo hasta que lo sepas' };
+    const nom = `<label class="lab" for="nom">Tu nombre (opcional)</label><input class="txt" id="nom" maxlength="24" autocomplete="given-name" autocapitalize="words" value="${esc((S.nom && S.nom.v) || '')}">`;
+    const ios = pri && ES_IOS && !navigator.standalone ? `<div class="aviso"><b>Primero, instálala:</b> toca Compartir en Safari y elige «Agregar a inicio». Después ábrela desde su ícono: ahí se guarda tu avance.</div>` : '';
     const l = `<ul class="cargos">${CARGOS.map(c => `<li><button data-a="rol:${c.id}" aria-pressed="${rol() === c.id}"><span><b>${c.t}</b>${c.fr ? `<i lang="${CURSO.lang}">${c.fr}</i>` : ''}<small>${SUB[c.id]}</small></span>${rol() === c.id ? ic('check') : ic('chevron-right')}</button></li>`).join('')}</ul><p class="ent cambio">${pri ? 'Lo puedes cambiar cuando quieras, en «Más».' : 'Tu avance se queda igual.'}</p>`;
-    return pri ? tapa('¿Para qué cargo te preparas?', 'Así practicas lo que te van a pedir.') + `<div class="cont">${l}</div>` : `<div class="cont">${barra('ir:mas', 'Tu cargo')}<h1>¿Para qué cargo te preparas?</h1>${l}</div>`;
+    return pri ? tapa('¿Para qué cargo te preparas?', 'Así practicas lo que te van a pedir.') + `<div class="cont">${ios}${nom}${l}</div>` : `<div class="cont">${barra('ir:mas', 'Tu nombre y cargo')}<h1>¿Para qué cargo te preparas?</h1>${nom}${l}</div>`;
   },
   // Portada: una sola cosa que hacer. Todo lo demás está en «Más».
   hoy() {
     const h = hoy().hecho, st = Voz.estado(), dp = diasPara(), pos = S.pos && S.pos.v && SITS.find(x => x.id === S.pos.id);
-    return `<section class="heroe"><div><p class="nom">${LOGO}${CURSO.nombre}</p><h1 lang="${CURSO.lang}">${CURSO.saludo}</h1>${dp > 0 ? `<p>${dp === 1 ? 'Falta 1 día' : `Faltan ${dp} días`} para tu examen.</p>` : ''}</div><div class="lana" role="img" aria-label="Ceinture fléchée, cinturón tejido de Quebec"></div><svg class="banco" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path class="b2" d="M0 46C150 10 300 18 470 40S800 74 960 44 1130 20 1200 30V90H0Z"/><path d="M0 62C180 36 330 40 520 60S860 84 1010 62 1150 44 1200 50V92H0Z"/></svg></section>
+    return `<section class="heroe"><div><p class="nom">${LOGO}${CURSO.nombre}</p><h1 lang="${CURSO.lang}">${S.nom && S.nom.v ? esc(CURSO.saludo.replace('!', ', ' + S.nom.v + '!')) : CURSO.saludo}</h1>${dp > 0 ? `<p>${dp === 1 ? 'Falta 1 día' : `Faltan ${dp} días`} para tu examen.</p>` : ''}</div><div class="lana" role="img" aria-label="Ceinture fléchée, cinturón tejido de Quebec"></div><svg class="banco" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path class="b2" d="M0 46C150 10 300 18 470 40S800 74 960 44 1130 20 1200 30V90H0Z"/><path d="M0 62C180 36 330 40 520 60S860 84 1010 62 1150 44 1200 50V92H0Z"/></svg></section>
     <div class="cont ya">${btn('ir:rap', `<span lang="${CURSO.lang}">${h.rap ? 'Encore!' : 'On y va!'}</span><small>${h.rap ? 'Otra lección corta' : 'Lección corta, solo tocar'}</small>`, 'rojo ancho grande')}
     ${pos ? btn('retomar', `Terminar la conversación<small>${pos.es}</small>`, 'claro ancho') : ''}
     ${ES_PC && Sync.estado === 'red' ? '<p class="aviso">La carpeta de respaldo no responde. Tu avance sigue guardado en esta ventana. Cierra Parlure y ábrela desde su ícono.</p>' : ''}
@@ -112,7 +114,7 @@ const vistas = {
   mas() {
     return tapa('Más', 'Para cuando tengas más tiempo.') + `<div class="cont"><h2>Hoy te conviene</h2><ol class="plan">${plan().map(x => `<li><button data-a="${x.a}" class="${x.ok ? 'ok' : ''}">${recorte(x.a, !!x.ok)}<span><b>${x.t}</b><small>${x.d}</small></span>${ic('chevron-right')}</button></li>`).join('')}</ol>
     <h2>Todo el curso</h2><ul class="lista">${fila('ir:sits', 'Hablar', 'Conversaciones y sonidos')}${fila('ir:escribir', 'Escribir', 'Correcciones, dictado y textos')}${fila('ir:mots', 'Palabras', 'Del hospital y de la calle')}${fila('ir:regs', 'Tres formas de decirlo', 'Entre amigos, normal y por escrito')}${fila('ir:ciudad', 'Ciudadanía', 'El otro examen, por si lo necesitas')}</ul>
-    <h2>Tú</h2><ul class="lista">${fila('ir:rol', 'Tu cargo', cargo() ? cargo().t : 'Elegir')}${fila('ir:avance', 'Tu avance', 'Lo que ya puedes hacer, copias y créditos')}${fila('ir:sync', 'Mis aparatos', 'Llevar tu avance a otro aparato')}${fila('ir:ayuda', 'Voz y teclado', 'Dejar a punto este aparato')}${fila('ir:fuentes', 'Qué tan seguro es esto', 'Qué se revisó y qué falta')}</ul>${SELLO}</div>`;
+    <h2>Tú</h2><ul class="lista">${fila('ir:rol', 'Tu nombre y cargo', cargo() ? cargo().t : 'Elegir')}${fila('ir:avance', 'Tu avance', 'Lo que ya puedes hacer, copias y créditos')}${fila('ir:sync', 'Mis aparatos', 'Llevar tu avance a otro aparato')}${fila('ir:ayuda', 'Voz y teclado', 'Dejar a punto este aparato')}${fila('ir:fuentes', 'Qué tan seguro es esto', 'Qué se revisó y qué falta')}</ul>${SELLO}</div>`;
   },
   // ─── lección rápida: tocar y seguir ───
   rap() {
@@ -307,7 +309,7 @@ const vistas = {
     <p class="ent" style="margin-top:20px">La app guarda sola, con una copia por día. También puedes sacar una tú:</p><div class="dos">${btn('copia', 'Guardar copia', 'claro')}<label class="b claro" for="arch">Cargar copia</label></div><input type="file" id="arch" accept=".json,application/json" class="oculto">${SELLO}</div>`;
   },
   ayuda() {
-    const voz = `<div class="fila">${oir("Bonjour, Camila! Il fait frette aujourd'hui.", 'Probar la voz')}</div><p class="ent">Voz actual: ${{ bien: 'francés de Canadá', otra: 'francés de otro país', nada: 'ninguna en francés' }[Voz.estado()]}.</p>`, li = l => `<ol class="como">${l.map(x => `<li>${x}</li>`).join('')}</ol>`;
+    const voz = `<div class="fila">${oir("Bonjour! Il fait frette aujourd'hui.", 'Probar la voz')}</div><p class="ent">Voz actual: ${{ bien: 'francés de Canadá', otra: 'francés de otro país', nada: 'ninguna en francés' }[Voz.estado()]}.</p>`, li = l => `<ol class="como">${l.map(x => `<li>${x}</li>`).join('')}</ol>`;
     const and = `<h2>Voz francesa de Canadá</h2>${li(['Ajustes, busca «Texto a voz».', 'En el motor de Google, toca Instalar datos de voz, Francés (Canadá).', 'Cierra Parlure y ábrela otra vez.'])}${voz}<h2>Teclado y dictado</h2>${li(['En los ajustes del teclado, agrega Francés (Canadá).', 'Al responder, cambia a ese idioma. Su micrófono sirve para dictar.'])}`;
     const pc = `<h2>Voz francesa de Canadá</h2>${li(['Abre Parlure con su ícono: usa Microsoft Edge, que trae voces de Canadá muy naturales.', 'Necesitan internet.'])}${voz}`;
     const ios = `<h2>Voz francesa de Canadá</h2>${li(['Ajustes, Accesibilidad, Contenido leído (o Leer y hablar).', 'Voces, Francés, y elige una de Canadá.', 'Descárgala, cierra la app y vuelve a abrirla.'])}${voz}<h2>Teclado francés y dictado</h2>${li(['Ajustes, General, Teclado, Teclados, Agregar: Francés (Canadá).', 'Activa Dictado en la misma pantalla.', 'Al responder, cambia a ese teclado y toca su micrófono para dictar.'])}<h2>Ícono en la pantalla de inicio</h2>${li(['Abre la app en Safari y toca Compartir.', 'Elige Agregar a inicio.', 'Entra siempre desde ese ícono: guarda su propio avance.'])}`;
@@ -445,6 +447,7 @@ document.addEventListener('keydown', e => { // Intro revisa, como en cualquier c
 function ponFecha(d) { if (d === ((S.meta && S.meta.d) || '')) return; S.meta = { d: d, t: Date.now() }; guardar(); const l = $('label[for="fecha"]'); if (l) l.textContent = txtFecha(diasPara()); } // sin pintar(): redibujar aquí se tragaba el toque siguiente
 document.addEventListener('input', e => {
   ult = Date.now(); if (e.target.id === 'fecha') ponFecha(e.target.value);
+  if (e.target.id === 'nom') { S.nom = { v: e.target.value.trim(), t: Date.now() }; guardar(); }
   if (e.target.id === 'texto') { X.txt = e.target.value; $('#cont').textContent = V.v === 'caso' ? `${palabras(X.txt)} de ${OQLF.palabras[0]} a ${OQLF.palabras[1]}` : trozos(X.txt).length + ' palabras'; S.tar[V.id] = Object.assign(S.tar[V.id] || {}, { txt: X.txt, t: Date.now() }); guardar(); }
   if (e.target.id === 'resp') X.txt = e.target.value;
   if (e.target.dataset.chk) { X.chk = X.chk || {}; X.chk[e.target.dataset.chk] = e.target.checked; }

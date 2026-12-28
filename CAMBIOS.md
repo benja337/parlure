@@ -1,5 +1,12 @@
 # Cambios
 
+## Versión 11 (diciembre de 2026)
+
+- Se puede instalar en iPhone y iPad desde una dirección web.
+- El saludo usa el nombre que escriba cada persona, guardado solo en su aparato.
+- Las actualizaciones por internet ya no pueden mezclar archivos de dos versiones.
+- Instrucciones para instalar, actualizar, hacer copias y resolver problemas.
+
 ## Versión 10 (diciembre de 2026)
 
 Primera versión publicada en este repositorio.
