@@ -1,0 +1,9 @@
+android/firma.*
+*.keystore
+*.jks
+instaladores/
+recursos/
+node_modules/
+__pycache__/
+*.exe
+*.apk

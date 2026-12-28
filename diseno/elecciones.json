@@ -1,0 +1,141 @@
+{
+ "guardado": "2026-12-26T19:09:52.689Z",
+ "elegidas": [
+  {
+   "n": 1,
+   "id": "logo-actual",
+   "nombre": "El actual",
+   "seccion": "Logo"
+  },
+  {
+   "n": 5,
+   "id": "logo-vozhoja",
+   "nombre": "Voz de arce",
+   "seccion": "Logo"
+  },
+  {
+   "n": 7,
+   "id": "logo-liaison",
+   "nombre": "Dos voces unidas",
+   "seccion": "Logo"
+  },
+  {
+   "n": 9,
+   "id": "pal-lana",
+   "nombre": "Lana de Quebec",
+   "seccion": "Colores"
+  },
+  {
+   "n": 18,
+   "id": "let-bricolage",
+   "nombre": "Bricolage Grotesque",
+   "seccion": "Letra"
+  },
+  {
+   "n": 24,
+   "id": "b1",
+   "nombre": "Silueta de voz",
+   "seccion": "Botones"
+  },
+  {
+   "n": 26,
+   "id": "b3",
+   "nombre": "Comillas francesas",
+   "seccion": "Botones"
+  },
+  {
+   "n": 29,
+   "id": "b6",
+   "nombre": "Flecos",
+   "seccion": "Botones"
+  },
+  {
+   "n": 36,
+   "id": "bor-fleco",
+   "nombre": "Con flecos",
+   "seccion": "Bordes"
+  },
+  {
+   "n": 47,
+   "id": "som-nieve",
+   "nombre": "Hundido en la nieve",
+   "seccion": "Sombreado"
+  },
+  {
+   "n": 53,
+   "id": "ico-recorte",
+   "nombre": "Recortes de papel",
+   "seccion": "Íconos"
+  },
+  {
+   "n": 57,
+   "id": "fon-nieve",
+   "nombre": "Nieve",
+   "seccion": "Fondo de pantalla"
+  },
+  {
+   "n": 62,
+   "id": "r1",
+   "nombre": "Lápiz del profesor",
+   "seccion": "Respuestas"
+  },
+  {
+   "n": 64,
+   "id": "r3",
+   "nombre": "Papelito arrancado",
+   "seccion": "Respuestas"
+  },
+  {
+   "n": 67,
+   "id": "p2",
+   "nombre": "La frase se escribe",
+   "seccion": "Avance"
+  },
+  {
+   "n": 68,
+   "id": "p3",
+   "nombre": "Nudos",
+   "seccion": "Avance"
+  },
+  {
+   "n": 71,
+   "id": "a2",
+   "nombre": "Eco",
+   "seccion": "Cuando acierta"
+  },
+  {
+   "n": 74,
+   "id": "m1",
+   "nombre": "El menú habla",
+   "seccion": "Menú de abajo"
+  },
+  {
+   "n": 77,
+   "id": "ent-hoja",
+   "nombre": "Cae la hoja",
+   "seccion": "Animación al abrir"
+  }
+ ],
+ "orden": [
+  "logo-actual",
+  "logo-vozhoja",
+  "logo-liaison",
+  "pal-lana",
+  "let-bricolage",
+  "b1",
+  "bor-fleco",
+  "som-nieve",
+  "ico-recorte",
+  "fon-nieve",
+  "p2",
+  "m1",
+  "b6",
+  "b3",
+  "r1",
+  "r3",
+  "p3",
+  "a2",
+  "ent-hoja"
+ ],
+ "notas": {}
+}

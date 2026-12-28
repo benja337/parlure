@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Parlure</string>
+    <color name="campo">#0B3F94</color>
+    <style name="Parlure" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/campo</item>
+        <item name="android:statusBarColor">@color/campo</item>
+        <item name="android:colorAccent">#C8102E</item>
+    </style>
+</resources>
