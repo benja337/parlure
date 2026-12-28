@@ -14,7 +14,7 @@ const VCASO = {
     return tapa('Tu prueba', 'Francés para trabajar como ayudante.') + `<div class="cont">${btn('ir:sit:embauche', 'Entrevista de trabajo<small>Lo que te preguntan al contratarte</small>', 'rojo ancho')}
     <h2>Lo que mide Ev@lang</h2><ul class="lista">${fila('ir:sit:' + si.id, 'Escuchar', si.es, '', 0, 1)}${fila('ir:afinar', 'Gramática y palabras', 'Ocho frases para corregir')}${fila('ir:quiz:pnot', 'Leer', 'Notas cortas del turno', '', 0, 1)}${fila('ir:tarea:notepab', 'Escribir', 'Una nota para el turno siguiente', '', 0, 1)}${fila('kparte:3', 'Hablar', 'Respondes a un residente o a su familia')}</ul>
     ${temario()}
-    <h2>Fecha de tu prueba</h2><label class="lab" for="fecha">${txtFecha(dp)}</label><input class="txt" type="date" id="fecha" value="${(S.meta && S.meta.d) || ''}">
+    <h2>Fecha de tu prueba</h2><label class="lab" for="fecha">${txtFecha(dp)}</label><input class="txt" type="date" id="fecha" value="${esc((S.meta && S.meta.d) || '')}">
     <h2>Antes de postular</h2><ul class="lista">${fila('ir:infoq', 'Qué francés te piden', 'El nivel, la prueba y cómo se demuestra')}${fila('ir:tarea:candid', 'Tu carta para postular', 'Con un ejemplo para comparar', '', 0, 1)}</ul>${SELLO}</div>`;
   },
   examen() {
@@ -25,7 +25,7 @@ const VCASO = {
     <h2>Practica una parte</h2><ul class="lista">${fila('kparte:3', 'Entrevista', 'Hablas con el paciente o su familia. 10 minutos')}${fila('kparte:1', 'Discusión', 'Cuentas tu ficha y propones ideas')}${fila('kparte:2', 'Escritura', `Un informe de ${OQLF.palabras[0]} a ${OQLF.palabras[1]} palabras`)}</ul>
     ${temario()}
     <h2>Simulacro con reloj</h2><p class="ent">Las cuatro partes seguidas, con los tiempos del examen. Reserva unas dos horas.</p><ul class="lista">${CASOS.map(c => `<li><button data-a="kini:${c.id}:1"><span><b lang="${CURSO.lang}">${c.t}</b><small>${c.es}</small></span>${casoOk(c) ? `<em>${ic('check')}</em>` : ''}${ic('chevron-right')}</button></li>`).join('')}</ul>
-    <h2>Fecha de tu examen</h2><label class="lab" for="fecha">${txtFecha(dp)}</label><input class="txt" type="date" id="fecha" value="${(S.meta && S.meta.d) || ''}">
+    <h2>Fecha de tu examen</h2><label class="lab" for="fecha">${txtFecha(dp)}</label><input class="txt" type="date" id="fecha" value="${esc((S.meta && S.meta.d) || '')}">
     <h2>Antes de inscribirte</h2><ul class="lista">${fila('ir:infoq', 'Cómo es el examen de verdad', 'Quién lo da, quién no, y cómo corrigen')}</ul>${SELLO}</div>`;
   },
   infoq() {

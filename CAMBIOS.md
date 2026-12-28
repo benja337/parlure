@@ -1,5 +1,10 @@
 # Cambios
 
+## Versión 12 (diciembre de 2026)
+
+- Seguridad: la app solo ejecuta su propio código y rechaza copias de avance manipuladas.
+- La guía explica qué datos se guardan y dónde.
+
 ## Versión 11 (diciembre de 2026)
 
 - Se puede instalar en iPhone y iPad desde una dirección web.

@@ -39,7 +39,12 @@ const Repasos = {
 const Guardado = {
   CLAVE: (typeof CURSO !== 'undefined' ? CURSO.id : 'curso') + '1', ok: true, recuperado: '', DIAS: 7,
   vacio: () => ({ v: 1, sit: {}, son: {}, tar: {}, cards: {}, exa: {}, fin: {}, sims: {}, meta: null, rol: null, nom: null, reg: 0, dias: {}, pos: null }),
-  valida(n) { return !!n && n.v === 1 && ['sit', 'son', 'tar', 'cards', 'dias'].every(k => n[k] && typeof n[k] === 'object' && !Array.isArray(n[k])) && Object.keys(n.cards).every(k => n.cards[k] && typeof n.cards[k].fr === 'string' && n.cards[k].c && !isNaN(new Date(n.cards[k].c.due))); },
+  // una copia ajena podría traer código escondido: las claves y los valores que la app muestra tal cual no pueden llevar < > ni comillas
+  limpia(n) {
+    const mal = x => typeof x === 'string' ? /[<>"]/.test(x) : !!x && typeof x === 'object' && Object.keys(x).some(k => /[<>"]/.test(k) || mal(x[k])), sucias = o => !!o && Object.keys(o).some(k => /[<>"]/.test(k));
+    return !['sit', 'son', 'exa', 'fin', 'sims', 'dias', 'pos', 'meta', 'rol', 'reg'].some(k => mal(n[k])) && !['tar', 'cards'].some(k => sucias(n[k]));
+  },
+  valida(n) { return !!n && this.limpia(n) && n.v === 1 && ['sit', 'son', 'tar', 'cards', 'dias'].every(k => n[k] && typeof n[k] === 'object' && !Array.isArray(n[k])) && Object.keys(n.cards).every(k => n.cards[k] && typeof n.cards[k].fr === 'string' && n.cards[k].c && !isNaN(new Date(n.cards[k].c.due))); },
   combinar(a, b) {
     const o = this.vacio(), claves = k => Array.from(new Set(Object.keys(a[k] || {}).concat(Object.keys(b[k] || {}))));
     ['sit', 'son'].forEach(k => claves(k).forEach(i => { const x = a[k][i], y = b[k][i]; o[k][i] = !x || !y ? x || y : { pct: Math.max(x.pct, y.pct), f: x.f > y.f ? x.f : y.f }; }));

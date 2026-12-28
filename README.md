@@ -54,6 +54,15 @@ El avance se guarda en tu aparato, no en GitHub.
 - **Para recuperarla o pasarla a otro aparato:** en el mismo lugar, «Cargar copia». Se combina con lo que ya haya.
 - **No borres la app sin hacer antes una copia:** al borrarla se pierde el avance.
 
+## Privacidad
+
+- No pide cuenta ni correo, no tiene anuncios y no lleva estadísticas de uso.
+- El nombre, el avance y los textos quedan en tu aparato. Solo salen si tú guardas una copia o conectas el Android con tu PC.
+- Las grabaciones de voz no se guardan ni se envían. Si dictas, el audio lo procesa el servicio de voz de tu teléfono o navegador (Apple, Google o Microsoft). Las voces de Microsoft Edge también leen las frases por internet.
+- Algunas palabras se escuchan desde Wikimedia Commons, que recibe la dirección de internet del aparato, como cualquier página.
+- La sincronización con el PC usa un código de 5 minutos y una llave por aparato, pero viaja sin cifrar dentro de la Wi-Fi. Úsala solo en redes de confianza.
+- No escribas datos reales de pacientes en los ejercicios.
+
 ## Actualizar
 
 | Aparato | Qué hacer |
